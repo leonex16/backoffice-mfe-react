@@ -1,0 +1,16 @@
+{
+  "name": "remote-dashboard",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -p tsconfig.app.json --noEmit && vite build",
+    "lint": "eslint .",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@backoffice/shared": "workspace:*",
+    "recharts": "^3.8.1"
+  }
+}
