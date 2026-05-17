@@ -1,4 +1,4 @@
-import { User } from '../../data/types/user.types'
+import type { User } from '../../data/types/user.types'
 import { create } from 'zustand'
 import { devtools } from 'zustand/middleware'
 

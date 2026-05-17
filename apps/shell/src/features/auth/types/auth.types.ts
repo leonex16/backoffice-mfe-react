@@ -1,4 +1,6 @@
-import { User } from "@backoffice/shared"
+import type { User } from "@backoffice/shared"
+
+export type { User }
 
 export interface AuthState {
   user: User | null

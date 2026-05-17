@@ -4,6 +4,9 @@ import babel from '@rolldown/plugin-babel'
 import { federation } from '@module-federation/vite'
 import { sharedDependencies, sharedBuildOptions } from '../../vite.base.config'
 
+const remoteDashboardUrl = process.env.VITE_REMOTE_DASHBOARD_URL || 'http://localhost:3001'
+const remoteUsersUrl = process.env.VITE_REMOTE_USERS_URL || 'http://localhost:3002'
+
 export default defineConfig({
   plugins: [
     react(),
@@ -11,8 +14,8 @@ export default defineConfig({
     federation({
       name: 'shell',
       remotes: {
-        remoteDashboard: 'remoteDashboard@http://localhost:3001/mf-manifest.json',
-        remoteUsers: 'remoteUsers@http://localhost:3002/mf-manifest.json',
+        remoteDashboard: `remoteDashboard@${remoteDashboardUrl}/mf-manifest.json`,
+        remoteUsers: `remoteUsers@${remoteUsersUrl}/mf-manifest.json`,
       },
       shared: sharedDependencies,
       dts: false,

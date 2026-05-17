@@ -1,5 +1,6 @@
-import { User } from '@backoffice/shared'
-import { createContext, useContext, ReactNode } from 'react'
+import type { User } from '@backoffice/shared'
+import { createContext, useContext } from 'react'
+import type { ReactNode } from 'react'
 
 interface AuthContextValue {
   user: User | null

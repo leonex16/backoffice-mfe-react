@@ -69,3 +69,58 @@ bun run reset
 ```
 
 This command will recursively remove all `node_modules`, `dist` directories, and lockfiles, followed by a fresh `bun install`.
+
+## Docker
+
+### Docker Compose (recommended)
+
+Builds and runs all services together (shell, remotes, and backend mock):
+
+```bash
+docker compose up --build -d
+```
+
+- **Shell**: http://localhost:8080
+- **Remote Dashboard**: http://localhost:3001
+- **Remote Users**: http://localhost:3002
+- **Backend Mock**: http://localhost:4000
+
+```bash
+# Stop all services
+docker compose down
+
+# View logs
+docker compose logs -f shell
+```
+
+### Single Image
+
+Build only the shell image:
+
+```bash
+# Default (remotes point to localhost)
+docker build -t backoffice-mfe .
+
+# For a specific environment
+docker build \
+  --build-arg REMOTE_DASHBOARD_URL=https://dashboard.prod.com \
+  --build-arg REMOTE_USERS_URL=https://users.prod.com \
+  -t backoffice-mfe:prod .
+```
+
+Run:
+
+```bash
+docker run -p 8080:80 backoffice-mfe
+```
+
+Access the app at http://localhost:8080.
+
+### Build Args
+
+| Arg | Default | Description |
+|-----|---------|-------------|
+| `REMOTE_DASHBOARD_URL` | `http://localhost:3001` | URL of the Dashboard remote MFE |
+| `REMOTE_USERS_URL` | `http://localhost:3002` | URL of the Users remote MFE |
+| `VITE_APP_URL` | _(empty)_ | Base URL for remote MFE builds |
+| `APP_NAME` | `shell` | Which app to serve |

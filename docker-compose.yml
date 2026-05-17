@@ -1,0 +1,74 @@
+services:
+  backend-mock:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    ports:
+      - "4000:4000"
+    environment:
+      - NODE_ENV=production
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:4000/api/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+
+  remote-dashboard:
+    build:
+      context: .
+      args:
+        APP_NAME: remote-dashboard
+        VITE_APP_URL: http://localhost:3001
+    ports:
+      - "3001:80"
+    depends_on:
+      backend-mock:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://127.0.0.1:80/"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+
+  remote-users:
+    build:
+      context: .
+      args:
+        APP_NAME: remote-users
+        VITE_APP_URL: http://localhost:3002
+    ports:
+      - "3002:80"
+    depends_on:
+      backend-mock:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://127.0.0.1:80/"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+
+  shell:
+    build:
+      context: .
+      args:
+        APP_NAME: shell
+        REMOTE_DASHBOARD_URL: http://localhost:3001
+        REMOTE_USERS_URL: http://localhost:3002
+    ports:
+      - "8080:80"
+    depends_on:
+      remote-dashboard:
+        condition: service_healthy
+      remote-users:
+        condition: service_healthy
+      backend-mock:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://127.0.0.1:80/"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 5s

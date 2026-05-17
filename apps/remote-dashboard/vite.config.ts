@@ -3,8 +3,10 @@ import react from '@vitejs/plugin-react'
 import { federation } from '@module-federation/vite'
 import { sharedDependencies, sharedBuildOptions } from '../../vite.base.config'
 
+const dashboardUrl = process.env.VITE_APP_URL || 'http://localhost:3001'
+
 export default defineConfig({
-  base: 'http://localhost:3001',
+  base: dashboardUrl,
   plugins: [
     react(),
     federation({
@@ -22,7 +24,7 @@ export default defineConfig({
   server: {
     port: 3001,
     strictPort: true,
-    origin: 'http://localhost:3001',
+    origin: dashboardUrl,
   },
   preview: {
     port: 3001,

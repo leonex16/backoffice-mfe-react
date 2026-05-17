@@ -1,0 +1,18 @@
+FROM oven/bun:1.2-alpine
+
+WORKDIR /app
+
+COPY package.json bun.lock ./
+COPY apps/backend-mock/package.json ./apps/backend-mock/package.json
+COPY packages/shared/package.json ./packages/shared/package.json
+
+RUN bun install
+
+COPY apps/backend-mock ./apps/backend-mock
+COPY packages/shared ./packages/shared
+
+WORKDIR /app/apps/backend-mock
+
+EXPOSE 4000
+
+CMD ["bun", "run", "--hot", "src/index.ts"]
